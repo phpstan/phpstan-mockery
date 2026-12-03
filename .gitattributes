@@ -2,6 +2,7 @@
 *.stub linguist-language=PHP
 *.neon linguist-language=YAML
 
+.agents export-ignore
 .github export-ignore
 tests export-ignore
 tmp export-ignore
