@@ -1,8 +1,6 @@
 parameters:
 	mockery:
 		convertUnionToIntersectionType: true
-	stubFiles:
-		- stubs/MockInterface.stub
 
 parametersSchema:
 	mockery: structure([
@@ -10,6 +8,11 @@ parametersSchema:
 	])
 
 services:
+	-
+		class: PHPStan\Mockery\PhpDoc\StubFilesExtension
+		tags:
+			- phpstan.stubFilesExtension
+
 	-
 		class: PHPStan\Mockery\Reflection\StubMethodsClassReflectionExtension
 		tags:

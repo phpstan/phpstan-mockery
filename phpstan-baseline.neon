@@ -1,6 +1,11 @@
 parameters:
 	ignoreErrors:
 		-
+			rawMessage: 'Accessing PHPStan\Rules\Methods\CallMethodsRule::class is not covered by backward compatibility promise. The class might change in a minor PHPStan version.'
+			identifier: phpstanApi.classConstant
+			count: 1
+			path: tests/Mockery/CallMethodsRuleTest.php
+		-
 			message: "#^Parameter \\#1 \\.\\.\\.\\$args of static method Mockery\\:\\:namedMock\\(\\) expects array\\<mixed\\>\\|class\\-string\\<FooBar\\|PHPStan\\\\Mockery\\\\Foo\\>\\|FooBar\\|PHPStan\\\\Mockery\\\\Foo, string given\\.$#"
 			count: 1
 			reportUnmatched: false

@@ -1,0 +1,25 @@
+<?php
+
+namespace Mockery;
+
+interface LegacyMockInterface
+{
+
+	/**
+	 * @param null|string $method
+	 * @param null|array<mixed>|\Closure $args
+	 * @return ($method is null ? HigherOrderMessage : VerificationDirector)
+	 */
+	public function shouldHaveReceived($method, $args = null);
+
+}
+
+class HigherOrderMessage
+{
+
+}
+
+class VerificationDirector
+{
+
+}
