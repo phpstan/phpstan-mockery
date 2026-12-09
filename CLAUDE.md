@@ -36,7 +36,7 @@ src/
       StubDynamicReturnTypeExtension.php       # Return types for allows() and expects() methods
 stubs/
   LegacyMockInterface.stub             # PHPStan stub for Mockery\LegacyMockInterface, Mockery < 1.6.13
-  LegacyMockInterface-1.6.13.stub      # Only shouldHaveReceived()'s nullable $method, Mockery 1.6.13+
+  LegacyMockInterface-1.6.13.stub      # Adds shouldHaveReceived()'s nullable $method to Mockery's PHPDoc, Mockery 1.6.13+
 tests/
   Mockery/
     data/                              # Test fixture classes (Foo, Bar, Baz, Buzz, etc.)
