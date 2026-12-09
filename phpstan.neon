@@ -13,3 +13,6 @@ parameters:
 	paths:
 		- src
 		- tests
+
+	excludePaths:
+		- tests/Mockery/data/stub-files/*

@@ -23,6 +23,7 @@ This extension teaches PHPStan to understand Mockery's dynamic mock creation pat
 src/
   Mockery/
     PhpDoc/
+      StubFilesExtension.php           # Loads the stub for the installed Mockery version
       TypeNodeResolverExtension.php    # Converts Foo|MockInterface union to intersection in phpDoc
     Reflection/
       StubMethodReflection.php         # Method reflection for stub interfaces (Allows/Expects)
@@ -34,7 +35,8 @@ src/
       MockDynamicNamedMockReturnTypeExtension.php  # Return types for Mockery::namedMock()
       StubDynamicReturnTypeExtension.php       # Return types for allows() and expects() methods
 stubs/
-  MockInterface.stub                   # PHPStan stub for Mockery\MockInterface and LegacyMockInterface
+  LegacyMockInterface.stub             # PHPStan stub for Mockery\LegacyMockInterface, Mockery < 1.6.13
+  LegacyMockInterface-1.6.13.stub      # Only shouldHaveReceived()'s nullable $method, Mockery 1.6.13+
 tests/
   Mockery/
     data/                              # Test fixture classes (Foo, Bar, Baz, Buzz, etc.)
