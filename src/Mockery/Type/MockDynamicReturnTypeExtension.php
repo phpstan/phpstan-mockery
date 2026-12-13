@@ -2,9 +2,11 @@
 
 namespace PHPStan\Mockery\Type;
 
+use Closure;
 use PhpParser\Node\Expr\StaticCall;
 use PHPStan\Analyser\Scope;
 use PHPStan\Reflection\MethodReflection;
+use PHPStan\Type\CallableType;
 use PHPStan\Type\DynamicStaticMethodReturnTypeExtension;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
@@ -41,6 +43,13 @@ class MockDynamicReturnTypeExtension implements DynamicStaticMethodReturnTypeExt
 		$defaultReturnType = new ObjectType('Mockery\\MockInterface');
 		if (count($methodCall->getArgs()) === 0) {
 			return $defaultReturnType;
+		}
+
+		if (
+			$methodReflection->getName() === 'spy'
+			&& (new ObjectType(Closure::class))->isSuperTypeOf($scope->getType($methodCall->getArgs()[0]->value))->yes()
+		) {
+			return TypeCombinator::intersect($defaultReturnType, new CallableType());
 		}
 
 		$types = [$defaultReturnType];
