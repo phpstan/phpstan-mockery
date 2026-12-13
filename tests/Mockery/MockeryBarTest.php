@@ -2,6 +2,7 @@
 
 namespace PHPStan\Mockery;
 
+use Closure;
 use Mockery;
 use Mockery\Adapter\Phpunit\MockeryTestCase;
 use Mockery\MockInterface;
@@ -21,6 +22,13 @@ class MockeryBarTest extends MockeryTestCase
 
 		$this->fooMock = Mockery::mock(Foo::class);
 		$this->fooSpy = Mockery::spy(Foo::class);
+	}
+
+	public function testClosureSpy(): void
+	{
+		$spy = Mockery::spy(static fn (): int => 1);
+		$callback = Closure::fromCallable($spy);
+		self::assertSame(1, $callback());
 	}
 
 	public function testFooIsCalled(): void
